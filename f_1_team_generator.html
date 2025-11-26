@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F1 Team Generator</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f4f4f4; }
+    h1 { text-align: center; }
+    .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 12px; }
+    textarea { width: 100%; height: 120px; }
+    button { padding: 10px 20px; font-size: 16px; margin-top: 10px; cursor: pointer; }
+    .teams { margin-top: 20px; }
+    .team { background: #eee; padding: 10px; border-radius: 8px; margin-bottom: 10px; }
+    .team h2 { margin-top: 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>F1 Team Generator</h1>
+    <p>Enter the names of your friends (one per line):</p>
+    <textarea id="names"></textarea>
+    <button onclick="generateTeams()">Generate Teams</button>
+
+    <div class="teams" id="teams"></div>
+  </div>
+
+  <script>
+    const teamNames = [
+      "Turbo Titans",
+      "Apex Rockets",
+      "Slipstream Syndicate",
+      "DRS Daredevils",
+      "Pitlane Panthers",
+      "Velocity Vipers"
+    ];
+
+    const nicknames = [
+      "The Hammer",
+      "Turbo Tornado",
+      "The Glide",
+      "Late Braker",
+      "Mr. Downforce",
+      "The Oversteer King",
+      "Rainmaster",
+      "Hot Lap Hero",
+      "The Tyre Whisperer",
+      "Straight-Line Savage"
+    ];
+
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function generateTeams() {
+      const raw = document.getElementById("names").value.trim();
+      if (!raw) return;
+
+      let people = raw.split(/\n+/).map(n => n.trim()).filter(Boolean);
+      people = shuffle(people);
+
+      const team1 = [];
+      const team2 = [];
+
+      people.forEach((person, index) => {
+        const nick = nicknames[Math.floor(Math.random() * nicknames.length)];
+        if (index % 2 === 0) team1.push(`${person} – ${nick}`);
+        else team2.push(`${person} – ${nick}`);
+      });
+
+      const t1Name = teamNames[Math.floor(Math.random() * teamNames.length)];
+      let t2Name;
+      do {
+        t2Name = teamNames[Math.floor(Math.random() * teamNames.length)];
+      } while (t2Name === t1Name);
+
+      document.getElementById("teams").innerHTML = `
+        <div class="team"><h2>${t1Name}</h2><p>${team1.join("<br>")}</p></div>
+        <div class="team"><h2>${t2Name}</h2><p>${team2.join("<br>")}</p></div>
+      `;
+    }
+  </script>
+</body>
+</html>
